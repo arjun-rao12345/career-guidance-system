@@ -1,0 +1,32 @@
+ROHAN SHARMA
+Email: rohan.sharma@gmail.com | Phone: +91 9876543210
+LinkedIn: linkedin.com/in/rohansharma-analytics | GitHub: github.com/rohan-analytics
+
+EDUCATION:
+Bachelor of Engineering in Computer Science & Engineering
+Sahyadri College of Engineering & Management, Mangaluru (VTU)
+CGPA: 8.7 / 10 | 2021 - 2025
+
+TECHNICAL SKILLS:
+• Languages: Python, SQL, R
+• Data & BI: Pandas, NumPy, Power BI, Tableau, Excel (Advanced, Pivot Tables, VLOOKUP)
+• Databases: PostgreSQL, MySQL, DBMS
+• Techniques: Data Analysis, Data Visualization, Statistical Modeling, Exploratory Data Analysis (EDA)
+• Tools: Git, Jupyter Notebook
+
+EXPERIENCE & INTERNSHIPS:
+Data Analyst Intern | InnoTech Analytics (Jan 2024 - Jun 2024)
+• Designed executive Power BI dashboards tracking 12 KPIs across 50,000+ monthly retail orders, reducing reporting latency by 35%.
+• Formulated complex SQL queries and PostgreSQL stored procedures for data aggregation across 100k+ customer records.
+• Performed Exploratory Data Analysis (EDA) using Python (Pandas/NumPy) to identify customer churn drivers with 91% accuracy.
+
+PROJECTS:
+1. E-Commerce Sales Performance & Revenue Analytics Dashboard
+• Built an end-to-end interactive Tableau and Power BI dashboard analyzing 250k transactions.
+• Automated weekly data extraction pipelines using Python scripts and SQL views.
+2. Hospital Patient Wait-Time Optimization
+• Conducted statistical analysis on 40,000 emergency admissions to evaluate resource bottlenecks.
+
+CERTIFICATIONS:
+• Microsoft Power BI Data Analyst Associate
+• HackerRank SQL (Advanced)

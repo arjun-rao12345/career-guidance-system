@@ -3,5 +3,7 @@ export const ENDPOINTS = {
   jobs: "/jobs",
   reports: "/reports",
   generateReport: "/reports/generate",
-  uploadResume: "/resume/upload"
+  uploadResume: "/resume/upload",
+  chat: "/chat",
+  chatStatus: "/chat/status"
 };

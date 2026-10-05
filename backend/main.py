@@ -4,10 +4,46 @@ import json
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from backend.ai_assistant import get_ai_status, process_chat
+from backend.resume_engine import (
+    JOB_PROFILES,
+    analyze_full_resume,
+    match_resume_to_job,
+    extract_skills_with_taxonomy
+)
+
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: List[ChatMessage]
+    userContext: Optional[Dict[str, Any]] = None
+    user_context: Optional[Dict[str, Any]] = None
+
+
+class TargetRoleRequest(BaseModel):
+    targetRole: str
+    skills: Optional[List[str]] = None
+    extractedSkills: Optional[List[str]] = None
+    analysis: Optional[Dict[str, Any]] = None
+    projects: Optional[List[Dict[str, Any]]] = None
+    experience: Optional[Dict[str, Any]] = None
+    education: Optional[Dict[str, Any]] = None
+    certifications: Optional[List[str]] = None
+
+
+ChatMessage.model_rebuild()
+ChatRequest.model_rebuild()
+TargetRoleRequest.model_rebuild()
 
 app = FastAPI(title="Career Guidance System API")
 
@@ -249,14 +285,67 @@ def generate_report() -> Dict[str, Any]:
     return report
 
 
+@app.get("/api/chat/status")
+def chat_status() -> Dict[str, Any]:
+    return get_ai_status()
+
+
+@app.post("/api/chat")
+async def chat_endpoint(payload: ChatRequest) -> Dict[str, Any]:
+    messages = [{"role": m.role, "content": m.content} for m in payload.messages]
+    context = payload.userContext or payload.user_context or {}
+    return await process_chat(messages=messages, user_context=context)
+
+
 @app.post("/api/resume/upload")
 async def upload_resume(resume: UploadFile = File(...)) -> Dict[str, Any]:
+    file_bytes = await resume.read()
+    filename = resume.filename or "uploaded_resume.pdf"
+    analysis = analyze_full_resume(filename, file_bytes)
     return {
         "success": True,
-        "filename": resume.filename,
-        "analysis": {
-            "score": 85,
-            "strengths": ["React", "Node.js", "Problem Solving"],
-            "missing": ["System Design"],
-        },
+        "filename": filename,
+        "analysis": analysis
+    }
+
+
+@app.post("/api/resume/analyze-target")
+async def analyze_target_role_endpoint(payload: TargetRoleRequest) -> Dict[str, Any]:
+    matched_profile = next(
+        (p for p in JOB_PROFILES if p["role"].lower() == payload.targetRole.lower() or p["id"] == payload.targetRole),
+        JOB_PROFILES[0]
+    )
+
+    analysis = payload.analysis or {}
+    skills = payload.skills or payload.extractedSkills or analysis.get("extractedSkills") or analysis.get("skills") or []
+    projects = payload.projects if payload.projects is not None else analysis.get("projects", [])
+    experience = payload.experience if payload.experience is not None else analysis.get("experience", {})
+    education = payload.education if payload.education is not None else analysis.get("education", {})
+    certifications = payload.certifications if payload.certifications is not None else analysis.get("certifications", [])
+
+    skills_data = {
+        "allSkills": skills,
+        "count": len(skills),
+        "byCategory": analysis.get("skillsByCategory", {})
+    }
+    result = match_resume_to_job(
+        job_profile=matched_profile,
+        skills_data=skills_data,
+        projects_data=projects,
+        experience_data=experience,
+        education_data=education,
+        certs_data=certifications
+    )
+    return {
+        "success": True,
+        "targetRole": matched_profile["role"],
+        "match": result["match"],
+        "breakdown": result["breakdown"],
+        "matchedSkills": result["matchedSkills"],
+        "partiallyMatchedSkills": result["partiallyMatchedSkills"],
+        "missingSkills": result["missingSkills"],
+        "explanation": result["explanation"],
+        "improvementTips": result["improvementTips"],
+        "salary": matched_profile["salary"],
+        "company": matched_profile["company"]
     }

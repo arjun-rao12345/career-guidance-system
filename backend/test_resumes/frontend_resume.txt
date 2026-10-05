@@ -1,0 +1,31 @@
+ANANYA HEGDE
+Email: ananya.hegde@gmail.com | Phone: +91 9123456780
+LinkedIn: linkedin.com/in/ananya-reactdev | GitHub: github.com/ananya-frontend
+
+EDUCATION:
+Bachelor of Engineering in Information Science & Engineering
+Sahyadri College of Engineering & Management (VTU)
+CGPA: 9.1 / 10 | 2021 - 2025
+
+TECHNICAL SKILLS:
+• Frontend: React, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Redux Toolkit
+• Backend & APIs: REST API, Node.js, Express
+• Tools & Version Control: Git, GitHub, Vite, Postman, Jest
+• Core CS: Data Structures & Algorithms, Object Oriented Programming
+
+EXPERIENCE:
+Frontend Developer Intern | FinEdge Technologies (Feb 2024 - Jul 2024)
+• Developed responsive user interface components in React and TypeScript for banking portal used by 45,000 active users.
+• Improved First Contentful Paint by 42% through code-splitting, lazy loading, and Tailwind CSS optimization.
+• Integrated 20+ secure REST API endpoints with Redux state management.
+
+PROJECTS:
+1. SaaS Collaborative Kanban & Agile Dashboard
+• Architected a real-time board using Next.js 14, React, Tailwind CSS, and TypeScript.
+• Built optimistic UI updates and drag-and-drop mechanics supporting 50+ concurrent project boards.
+2. AI-Powered Developer Portfolio Generator
+• Created a custom React application with dynamic theme switching and markdown export.
+
+CERTIFICATIONS:
+• Meta Front-End Developer Professional Certificate
+• HackerRank Problem Solving

@@ -9,6 +9,7 @@ import { RecommendationsPage } from "./pages/RecommendationsPage";
 import { JobsPage } from "./pages/JobsPage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { ChatPage } from "./pages/ChatPage";
 import { AppProvider, useAppContext } from "./services/AppContext";
 
 function ProtectedRoute({ children }) {
@@ -47,6 +48,7 @@ function AppRoutes() {
           }
         >
           <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="chat" element={<ChatPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="recommendations" element={<RecommendationsPage />} />
           <Route path="jobs" element={<JobsPage />} />

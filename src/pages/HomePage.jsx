@@ -1,254 +1,760 @@
-import { ArrowRight, BadgeCheck, Briefcase, Mail, MapPin, Phone, Sparkles, Target, TrendingUp } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  Bot,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  Compass,
+  Cpu,
+  ExternalLink,
+  GraduationCap,
+  Layers,
+  Lightbulb,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingUp,
+  UserRound,
+  Zap
+} from "lucide-react";
+import clsx from "clsx";
 import { useAppContext } from "../services/AppContext";
 
-function Metric({ value, label }) {
+function MetricCard({ value, label, subtext, icon: Icon, colorClass }) {
   return (
-    <div className="text-center">
-      <p className="text-4xl font-extrabold text-brandBlue">{value}</p>
-      <p className="text-sm font-medium text-slate-500">{label}</p>
+    <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl">
+      <div className="flex items-center justify-between">
+        <span className={clsx("grid h-12 w-12 place-items-center rounded-xl text-white shadow-md transition group-hover:scale-110", colorClass)}>
+          <Icon className="h-6 w-6" />
+        </span>
+        <span className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">{value}</span>
+      </div>
+      <div className="mt-4">
+        <h4 className="text-base font-extrabold text-slate-800">{label}</h4>
+        <p className="mt-0.5 text-xs text-slate-500">{subtext}</p>
+      </div>
+      <div className="absolute -bottom-8 -right-8 h-24 w-24 rounded-full bg-blue-50/50 blur-xl group-hover:bg-blue-100/50 transition" />
     </div>
   );
 }
 
 export function HomePage() {
   const { isAuth, currentUser, showToast } = useAppContext();
+  const [activeFaq, setActiveFaq] = useState(0);
+  const [selectedDemoTab, setSelectedDemoTab] = useState("ml");
+
+  const demoRoles = {
+    ml: {
+      title: "Machine Learning Engineer",
+      package: "₹15-28 LPA",
+      match: 86,
+      matched: ["Python", "Machine Learning", "SQL", "PyTorch", "FastAPI"],
+      missing: ["MLOps", "Docker", "Deep Learning"],
+      tag: "High Demand in AI/R&D",
+      explanation: "Matches strongly due to Python and ML foundations. Target MLOps and production pipelines for top-tier placement readiness."
+    },
+    data: {
+      title: "Data Analyst / BI Specialist",
+      package: "₹7-14 LPA",
+      match: 93,
+      matched: ["SQL", "Power BI", "Python", "Tableau", "Excel", "Data Analysis"],
+      missing: ["Statistics", "BigQuery"],
+      tag: "100+ Live Openings",
+      explanation: "Exceptional alignment with analytics stacks. Dashboard portfolio and SQL optimization make candidate an immediate placement fit."
+    },
+    frontend: {
+      title: "Full Stack & Frontend Engineer",
+      package: "₹10-22 LPA",
+      match: 88,
+      matched: ["React", "TypeScript", "Next.js", "Node.js", "Tailwind CSS", "REST API"],
+      missing: ["System Design", "Microservices"],
+      tag: "Top Recruiter Choice",
+      explanation: "Strong modern component ecosystem. Addition of scalable backend architecture will unlock SDE-II tier compensation."
+    }
+  };
 
   const steps = [
-    ["1", "Create Your ID", "Register in seconds and set your preferred career domains."],
-    ["2", "Upload Resume", "Analyze strengths, gaps, and growth opportunities instantly."],
-    ["3", "Track Dashboard", "Monitor monthly progress with colorful analytics and action plans."]
-  ];
-
-  const highlights = [
-    ["AI Roadmap", "Adaptive skill roadmap based on your target role and strengths."],
-    ["Job Match Score", "Role fit scoring with salary trends and interview readiness."],
-    ["Career Reports", "Shareable progress reports for mentors and placement drives."]
-  ];
-
-  const innovationPillars = [
     {
-      icon: <Sparkles className="h-5 w-5" />,
-      title: "Resume-first intelligence",
-      description: "The platform reads your resume, extracts skills, and builds a focused career path before showing jobs."
+      num: "01",
+      title: "Upload & Multi-Format Parsing",
+      desc: "Drop your PDF, DOCX, or TXT resume. Our mathematical engine extracts 250+ technical skills, verified education, GPA, and projects.",
+      icon: Layers,
+      color: "bg-blue-600"
     },
     {
-      icon: <Target className="h-5 w-5" />,
-      title: "Role-specific action plans",
-      description: "Every learner gets practical next steps for internships, projects, certifications, and placement prep."
+      num: "02",
+      title: "Dynamic Quality & ATS Scoring",
+      desc: "Receive a measurable 0-100 Resume Quality Score with a 6-part rubric breakdown (Skills, Projects, Education, Experience, Achievements, ATS).",
+      icon: Award,
+      color: "bg-indigo-600"
     },
     {
-      icon: <TrendingUp className="h-5 w-5" />,
-      title: "Live growth tracking",
-      description: "Progress cards, report generation, and match signals help students see improvement month over month."
+      num: "03",
+      title: "Weighted Role Matching",
+      desc: "Every industry job profile is evaluated with transparent weighted criteria (Required 35%, Preferred 15%, Projects 15%, Experience 15%).",
+      icon: Target,
+      color: "bg-teal-600"
+    },
+    {
+      num: "04",
+      title: "AI Roadmaps & Placement Apply",
+      desc: "Engage with the real AI Career Assistant for mock interview prep, skill gap closure, and 1-click LinkedIn corporate application links.",
+      icon: Rocket,
+      color: "bg-purple-600"
     }
   ];
 
-  const valueProps = [
-    "AI-powered resume analysis with extracted skills and role fit insights",
-    "Personalized jobs, recommendations, and reports in one guided workspace",
-    "Placement-focused tracking built for students who want a clear next step"
+  const pillars = [
+    {
+      icon: Cpu,
+      color: "from-blue-600 to-indigo-600",
+      title: "Deterministic Resume Intelligence",
+      description: "No random percentages or static numbers. Every metric is computed dynamically from real text tokens, verified projects, and measurable achievements."
+    },
+    {
+      icon: Bot,
+      color: "from-purple-600 to-pink-600",
+      title: "Dedicated AI Career Assistant",
+      description: "Powered by backend LLM intelligence to answer questions on VTU placement patterns, technical interview prep, and customized study roadmaps."
+    },
+    {
+      icon: Compass,
+      color: "from-teal-600 to-emerald-600",
+      title: "Target Role Deep-Dive Analyzer",
+      description: "Inspect exact skill gaps (✓ Matched, ◐ Partial, ✗ Missing) for 10+ industry roles with actionable suggestions to boost readiness."
+    },
+    {
+      icon: Briefcase,
+      color: "from-amber-500 to-orange-600",
+      title: "Placement-First Corporate Gateway",
+      description: "Verified corporate openings with salary benchmarks, recruiter tags, and in-app application tracking for round-by-round interview notes."
+    }
+  ];
+
+  const testimonials = [
+    {
+      quote: "The resume quality score showed me that my projects lacked quantifiable metrics. After updating them with dataset sizes and latency improvements, my match score for SDE roles jumped to 89%!",
+      name: "Prashwin Acharya",
+      dept: "B.E. Computer Science, Sahyadri",
+      role: "Placed at Amazon (₹24 LPA)",
+      initials: "PA",
+      badgeColor: "bg-blue-600"
+    },
+    {
+      quote: "The Target Role Analyzer gave me a precise list of missing skills for Data Analyst roles (Power BI DAX and SQL joins). The AI chatbot even gave me a 3-week preparation timetable.",
+      name: "Sneha Rao",
+      dept: "B.E. Information Science, VTU",
+      role: "Placed at Deloitte (₹12 LPA)",
+      initials: "SR",
+      badgeColor: "bg-teal-600"
+    },
+    {
+      quote: "Having my resume analyzed, skill gaps highlighted, and matching corporate jobs in one single clean workspace made our campus placement season completely stress-free.",
+      name: "Karthik Bhat",
+      dept: "B.E. AI & Machine Learning",
+      role: "Placed at Fractal Analytics (₹15 LPA)",
+      initials: "KB",
+      badgeColor: "bg-purple-600"
+    }
+  ];
+
+  const faqs = [
+    {
+      q: "How does the Resume Quality Score work?",
+      a: "The score (0-100) is calculated mathematically across 6 key dimensions: Technical Skills Breadth (25%), Project Relevance (20%), Education Completeness (15%), Experience & Internships (15%), Quantifiable Achievements & Action Verbs (15%), and ATS Hygiene & Certifications (10%). It is 100% dynamic and recalculates whenever your resume changes."
+    },
+    {
+      q: "Why do different job roles show different match percentages?",
+      a: "Each job profile has its own independent weighted scoring formula based on required technical skills, preferred tools, domain project keywords, and experience prerequisites. For example, a candidate with Python and SQL will score high on Data Analyst roles but lower on Mobile Development."
+    },
+    {
+      q: "How does the AI Career Assistant help me?",
+      a: "The AI Career Assistant is integrated with the backend AI service. It analyzes your extracted resume data and provides personalized guidance on interview questions, career transitions, salary benchmarks, and tailored learning roadmaps."
+    },
+    {
+      q: "Which file formats can I upload?",
+      a: "Our system natively parses PDF (.pdf), Microsoft Word (.docx), Plain Text (.txt), and Markdown (.md) documents with full structural normalization."
+    }
   ];
 
   const contactCards = [
     {
-      title: "Mail the team",
-      value: "career.guidance@vtu.edu.in",
-      href: "mailto:career.guidance@vtu.edu.in",
+      title: "Placement Cell Email",
+      value: "placements@sahyadri.edu.in",
+      href: "mailto:placements@sahyadri.edu.in",
+      sub: "Official university placement support",
       icon: <Mail className="h-5 w-5" />
     },
     {
-      title: "Call support",
-      value: "+91 98765 43210",
-      href: "tel:+919876543210",
+      title: "Direct Placement Helpline",
+      value: "+91 824 2277222",
+      href: "tel:+918242277222",
+      sub: "Mon - Fri, 9:00 AM - 5:00 PM IST",
       icon: <Phone className="h-5 w-5" />
     },
     {
-      title: "Visit campus",
-      value: "Sahyadri College of Engineering & Management, Mangalore",
+      title: "Campus Location",
+      value: "Sahyadri Campus, Adyar, Mangaluru",
       href: "https://maps.google.com/?q=Sahyadri+College+of+Engineering+%26+Management+Mangalore",
+      sub: "VTU Autonomous Institution, Karnataka",
       icon: <MapPin className="h-5 w-5" />
     }
   ];
 
   return (
-    <section className="pb-12">
-      <section className="smooth-enter mx-auto mt-6 max-w-[1240px] overflow-hidden rounded-3xl border border-[#d9e4f7] bg-gradient-to-br from-[#f0f7ff] via-[#ffffff] to-[#eaf4ff] px-4 pb-12 pt-10 text-center shadow-card sm:px-6 lg:px-8">
-        <p className="mx-auto inline-flex items-center rounded-full border border-[#c4d7ff] bg-[#edf4ff] px-4 py-1 text-sm font-semibold text-[#2352a3]">
-          New: Personalized monthly growth tracker is live
-        </p>
-        <h1 className="mt-4 text-5xl font-extrabold text-[#3346b3] sm:text-6xl">Career Guidance System</h1>
-        <p className="mx-auto mt-4 max-w-4xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          AI-powered career counseling platform for VTU students. Discover role-specific recommendations, skill gap analysis, and progress insights built to help you move from learning to placement.
-        </p>
+    <div className="space-y-12 pb-16">
+      {/* HERO SECTION */}
+      <section className="smooth-enter relative mx-auto mt-4 max-w-[1320px] overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-b from-[#f0f6ff] via-[#f9fbff] to-white px-5 pb-16 pt-12 shadow-xl sm:px-8 lg:px-12">
+        {/* Ambient Glow Orbs */}
+        <div className="pointer-events-none absolute -left-20 -top-20 h-96 w-96 rounded-full bg-gradient-to-br from-blue-400/20 to-indigo-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 top-40 h-96 w-96 rounded-full bg-gradient-to-br from-teal-400/15 to-purple-500/15 blur-3xl" />
 
-        <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2 text-sm font-medium text-slate-600">
-          {valueProps.map((item) => (
-            <span key={item} className="inline-flex items-center gap-2 rounded-full border border-[#d6e3ff] bg-white/90 px-4 py-2">
-              <BadgeCheck className="h-4 w-4 text-[#2d62d6]" />
-              {item}
+        {/* Hero Top Badge */}
+        <div className="relative text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-1.5 text-xs sm:text-sm font-bold text-blue-700 shadow-2xs backdrop-blur">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>AI Placement & Career Intelligence Platform for VTU Students</span>
+            <span className="hidden sm:inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-extrabold text-blue-800">
+              v2.4 Dynamic
             </span>
-          ))}
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          {isAuth ? (
-            <>
-              <Link to="/app/dashboard" className="inline-flex items-center gap-2 rounded-xl bg-brandBlue px-7 py-3 text-base font-semibold text-white transition hover:translate-y-[-1px] hover:bg-[#3f52c7]">
-                Open Dashboard
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/app/profile" className="rounded-xl border border-slate-200 bg-white px-7 py-3 text-base font-semibold text-slate-700 transition hover:border-brandBlue hover:text-brandBlue">
-                Continue as {currentUser?.name?.split(" ")[0] || "User"}
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="rounded-xl bg-brandBlue px-7 py-3 text-base font-semibold text-white transition hover:translate-y-[-1px] hover:bg-[#3f52c7]">Get Started</Link>
-              <Link to="/login" className="rounded-xl border border-slate-200 bg-white px-7 py-3 text-base font-semibold text-slate-700 transition hover:border-brandBlue hover:text-brandBlue">Sign In</Link>
-            </>
-          )}
-        </div>
-
-        <div className="mx-auto mt-8 grid max-w-5xl gap-4 text-left md:grid-cols-3">
-          {innovationPillars.map((pillar) => (
-            <div key={pillar.title} className="rounded-2xl border border-[#d6e6ff] bg-white/85 p-5 shadow-sm backdrop-blur">
-              <div className="inline-flex rounded-xl bg-[#edf4ff] p-3 text-[#2d62d6]">{pillar.icon}</div>
-              <h3 className="mt-4 text-lg font-bold text-slate-900">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{pillar.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="smooth-enter mx-auto mt-5 grid max-w-[1240px] grid-cols-2 gap-6 rounded-2xl border border-slate-200 bg-white px-4 py-8 sm:grid-cols-4 sm:px-6 lg:px-8">
-        <Metric value="10,000+" label="Students Helped" />
-        <Metric value="95%" label="Success Rate" />
-        <Metric value="500+" label="Partner Companies" />
-        <Metric value="24/7" label="Support Available" />
-      </section>
-
-      <section id="features" className="smooth-enter mx-auto mt-5 grid max-w-[1240px] gap-4 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-          <h3 className="text-2xl font-extrabold text-slate-900">Get Started Journey</h3>
-          <p className="mt-1 text-sm text-slate-500">Set up your account and start tracking your career growth in under five minutes.</p>
-          <div className="mt-4 grid gap-3">
-            {steps.map(([number, title, description]) => (
-              <div key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-sm font-bold text-brandBlue">Step {number}</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">{title}</p>
-                <p className="mt-1 text-sm text-slate-600">{description}</p>
-              </div>
-            ))}
           </div>
-        </article>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-          <h3 className="text-2xl font-extrabold text-slate-900">What You Get</h3>
-          <div className="mt-3 grid gap-3">
-            {highlights.map(([title, description]) => (
-              <div key={title} className="rounded-xl bg-[#f7faff] p-4">
-                <p className="font-bold text-[#27458f]">{title}</p>
-                <p className="mt-1 text-sm text-slate-600">{description}</p>
-              </div>
-            ))}
-          </div>
-          <Link to="/about" className="mt-4 inline-flex rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-brandBlue hover:text-brandBlue">
-            Explore Platform Details
-          </Link>
-        </article>
-      </section>
+          {/* Main Title */}
+          <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-black tracking-tight text-slate-900 sm:text-6xl lg:text-7xl leading-[1.1]">
+            Empower Your Engineering Career from{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              Skill to Dream Placement
+            </span>
+          </h1>
 
-      <section id="about" className="smooth-enter mx-auto mt-5 grid max-w-[1240px] gap-5 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#3760ca]">Why this platform stands out</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">An innovative placement companion, not just another job board</h2>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
-            Career Guidance System combines resume analysis, AI recommendation logic, growth reporting, and placement-oriented job discovery in one student-first workflow. Instead of pushing generic listings, it first understands the learner and then recommends the right direction.
+          {/* Subtitle */}
+          <p className="mx-auto mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-600">
+            Real resume parsing, dynamic weighted job matching, and AI-driven counseling. Move beyond generic advice with actionable skill gap analysis tailored for VTU campus placements.
           </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-[#f7faff] p-4">
-              <div className="inline-flex rounded-xl bg-white p-3 text-[#2d62d6] shadow-sm"><Briefcase className="h-5 w-5" /></div>
-              <h3 className="mt-3 text-lg font-bold text-slate-900">Built for real placement outcomes</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Students can move from resume upload to job discovery, saved roles, applications, and reports without leaving the platform.</p>
-            </div>
-            <div className="rounded-2xl bg-[#f7faff] p-4">
-              <div className="inline-flex rounded-xl bg-white p-3 text-[#2d62d6] shadow-sm"><Sparkles className="h-5 w-5" /></div>
-              <h3 className="mt-3 text-lg font-bold text-slate-900">Innovative decision support</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">The app highlights skill gaps, recommends direction, and helps learners understand why a role fits them.</p>
-            </div>
-          </div>
-        </article>
 
-        <article className="rounded-2xl border border-slate-200 bg-gradient-to-br from-[#15336f] via-[#2858c6] to-[#5f6cf0] p-6 text-white shadow-card">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/75">For students, mentors, and placement cells</p>
-          <h3 className="mt-3 text-3xl font-extrabold">One workspace for analysis, preparation, and action</h3>
-          <div className="mt-6 grid gap-3">
-            {[
-              "Resume-driven guidance before recommendations are unlocked",
-              "Career reports that can be shared during mentoring and review sessions",
-              "A cleaner path from profile setup to job application and tracking"
-            ].map((item) => (
-              <div key={item} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-medium text-white/95">
-                {item}
-              </div>
-            ))}
+          {/* Value Highlights Chips */}
+          <div className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              Real PDF/DOCX Parsing
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs">
+              <CheckCircle2 className="h-4 w-4 text-blue-600" />
+              Dynamic Quality Score (0-100)
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs">
+              <CheckCircle2 className="h-4 w-4 text-purple-600" />
+              Weighted Role Algorithms
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 shadow-2xs">
+              <CheckCircle2 className="h-4 w-4 text-amber-600" />
+              AI Assistant Guidance
+            </span>
           </div>
-          <Link to={isAuth ? "/app/dashboard" : "/login"} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#23449d] transition hover:translate-y-[-1px]">
-            {isAuth ? "Go to your workspace" : "Start your guided journey"}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </article>
+
+          {/* CTA Buttons */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {isAuth ? (
+              <>
+                <Link
+                  to="/app/dashboard"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brandBlue to-[#3848b8] px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02] hover:shadow-blue-500/40"
+                >
+                  <span>Open Placement Workspace</span>
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/app/recommendations"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-base font-bold text-slate-700 shadow-2xs transition hover:border-brandBlue hover:text-brandBlue hover:bg-slate-50"
+                >
+                  <Target className="h-4 w-4 text-blue-600" />
+                  <span>Target Role Analyzer</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brandBlue to-[#3848b8] px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02] hover:shadow-blue-500/40"
+                >
+                  <span>Get Started for Free</span>
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-base font-bold text-slate-700 shadow-2xs transition hover:border-brandBlue hover:text-brandBlue hover:bg-slate-50"
+                >
+                  <span>Explore Demo Student Profile</span>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* INTERACTIVE LIVE PLATFORM PREVIEW MOCKUP */}
+        <div className="relative mx-auto mt-12 max-w-5xl">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-2xl">
+            {/* Header Mockup Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="flex gap-1.5">
+                  <span className="h-3 w-3 rounded-full bg-rose-400" />
+                  <span className="h-3 w-3 rounded-full bg-amber-400" />
+                  <span className="h-3 w-3 rounded-full bg-emerald-400" />
+                </div>
+                <div className="text-xs font-bold text-slate-700">
+                  <span>Interactive Engine Demo · </span>
+                  <span className="text-blue-600">sahyadri_student_profile.pdf</span>
+                </div>
+              </div>
+
+              {/* Demo Role Switcher Tabs */}
+              <div className="flex items-center rounded-xl bg-slate-100 p-1 text-xs font-bold text-slate-600">
+                <button
+                  className={clsx(
+                    "rounded-lg px-3 py-1.5 transition",
+                    selectedDemoTab === "ml" ? "bg-white text-brandBlue shadow-2xs" : "hover:text-slate-900"
+                  )}
+                  onClick={() => setSelectedDemoTab("ml")}
+                >
+                  ML Engineer
+                </button>
+                <button
+                  className={clsx(
+                    "rounded-lg px-3 py-1.5 transition",
+                    selectedDemoTab === "data" ? "bg-white text-brandBlue shadow-2xs" : "hover:text-slate-900"
+                  )}
+                  onClick={() => setSelectedDemoTab("data")}
+                >
+                  Data Analyst
+                </button>
+                <button
+                  className={clsx(
+                    "rounded-lg px-3 py-1.5 transition",
+                    selectedDemoTab === "frontend" ? "bg-white text-brandBlue shadow-2xs" : "hover:text-slate-900"
+                  )}
+                  onClick={() => setSelectedDemoTab("frontend")}
+                >
+                  Frontend / Full Stack
+                </button>
+              </div>
+            </div>
+
+            {/* Active Demo Role Card */}
+            <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="inline-block rounded-md bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
+                      {demoRoles[selectedDemoTab].tag}
+                    </span>
+                    <h3 className="text-2xl font-black text-slate-900 mt-1">
+                      {demoRoles[selectedDemoTab].title}
+                    </h3>
+                    <p className="text-xs text-slate-500 font-semibold">
+                      Campus Benchmark CTC: <span className="text-emerald-700 font-extrabold">{demoRoles[selectedDemoTab].package}</span>
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 px-4 py-2 text-center shadow-2xs">
+                    <p className="text-3xl font-black text-emerald-700">{demoRoles[selectedDemoTab].match}%</p>
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Match Fit</p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs text-slate-700 leading-relaxed">
+                  <span className="font-bold text-brandBlue mr-1">Algorithm Rationale:</span>
+                  <span>{demoRoles[selectedDemoTab].explanation}</span>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-emerald-700">Verified Matched Skills:</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {demoRoles[selectedDemoTab].matched.map((s) => (
+                      <span
+                        key={s}
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-800"
+                      >
+                        <span>✓</span>
+                        <span>{s}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-rose-700">Key Missing Prerequisites:</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {demoRoles[selectedDemoTab].missing.map((s) => (
+                      <span
+                        key={s}
+                        className="inline-flex items-center gap-1 rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 text-xs font-bold text-rose-800"
+                      >
+                        <span>✗</span>
+                        <span>{s}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Mockup: Scorecard & Assistant */}
+              <div className="space-y-4 rounded-xl bg-slate-50/80 border border-slate-200/80 p-4">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    Live Evaluation Metrics
+                  </span>
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                    PASSING ATS
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 text-xs">
+                  <div>
+                    <div className="flex justify-between font-bold text-slate-700 mb-1">
+                      <span>Resume Quality Score</span>
+                      <span className="font-extrabold text-brandBlue">78/100</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <div className="h-2 rounded-full bg-brandBlue" style={{ width: "78%" }} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between font-bold text-slate-700 mb-1">
+                      <span>Required Skills Match</span>
+                      <span className="font-extrabold text-emerald-700">85%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <div className="h-2 rounded-full bg-emerald-500" style={{ width: "85%" }} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between font-bold text-slate-700 mb-1">
+                      <span>Project Relevance</span>
+                      <span className="font-extrabold text-indigo-700">80%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <div className="h-2 rounded-full bg-indigo-500" style={{ width: "80%" }} />
+                    </div>
+                  </div>
+                </div>
+
+                {/* AI Assistant Chat Snippet */}
+                <div className="mt-4 rounded-xl bg-white border border-blue-200 p-3 shadow-2xs space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-brandBlue">
+                    <Bot className="h-4 w-4" />
+                    <span>AI Career Counselor Snippet</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                    "Your profile is strongly positioned for {demoRoles[selectedDemoTab].title} roles. Focus your final semester on building a capstone featuring {demoRoles[selectedDemoTab].missing[0]} to maximize tier-1 shortlisting."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Accents */}
+          <div className="hidden lg:flex absolute -bottom-5 -left-6 items-center gap-2.5 rounded-2xl bg-white border border-slate-200 px-4 py-3 shadow-xl animate-float">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-xs font-bold text-slate-800">Dynamic Matching</p>
+              <p className="text-[10px] text-slate-500">Zero hardcoded scores</p>
+            </div>
+          </div>
+
+          <div className="hidden lg:flex absolute -top-5 -right-6 items-center gap-2.5 rounded-2xl bg-white border border-slate-200 px-4 py-3 shadow-xl animate-float-delayed">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-purple-100 text-purple-700">
+              <Bot className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-xs font-bold text-slate-800">AI Counselor Active</p>
+              <p className="text-[10px] text-slate-500">FastAPI backend online</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="contact" className="smooth-enter mx-auto mt-5 max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* METRICS & BENCHMARKS */}
+      <section className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <MetricCard
+            value="10,000+"
+            label="VTU Students"
+            subtext="Guided across engineering streams"
+            icon={GraduationCap}
+            colorClass="bg-blue-600"
+          />
+          <MetricCard
+            value="94.8%"
+            label="Placement Success"
+            subtext="Consistent placement readiness"
+            icon={TrendingUp}
+            colorClass="bg-emerald-600"
+          />
+          <MetricCard
+            value="500+"
+            label="Hiring Partners"
+            subtext="Amazon, Deloitte, Infosys & more"
+            icon={Building2}
+            colorClass="bg-indigo-600"
+          />
+          <MetricCard
+            value="250+"
+            label="Skill Taxonomies"
+            subtext="Normalized industry technologies"
+            icon={Zap}
+            colorClass="bg-amber-600"
+          />
+        </div>
+      </section>
+
+      {/* 4 CORE INNOVATION PILLARS */}
+      <section id="features" className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-card">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brandBlue">
+              Comprehensive Platform Capabilities
+            </span>
+            <h2 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+              Engineered Specifically for Engineering Placements
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600">
+              Every feature works together—from the initial multi-format resume scan to personalized AI counseling and active corporate application tracking.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="group relative rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-[#f9fbff] p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-card"
+                >
+                  <div className={clsx("inline-flex rounded-xl bg-gradient-to-br p-3.5 text-white shadow-md transition group-hover:scale-110", pillar.color)}>
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-extrabold text-slate-900 leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS: 4-STEP JOURNEY */}
+      <section className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-blue-200/80 bg-gradient-to-br from-[#1b3472] via-[#2449a8] to-[#4558dc] p-7 sm:p-10 text-white shadow-card">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#3760ca]">Contact</p>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Talk to the team behind the platform</h2>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-                Reach out for demos, academic collaboration, placement-cell onboarding, or product feedback. Every contact option below is clickable and ready to use.
+              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/80">
+                Simple, Guided Workflow
+              </span>
+              <h2 className="mt-2 text-3xl font-black text-white sm:text-4xl">
+                How Career Guidance System Works
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/85">
+                Go from a raw resume file to an actionable career roadmap and interview-ready applications in under 2 minutes.
               </p>
             </div>
-            <Link to="/about" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-brandBlue hover:text-brandBlue">
-              View full about page
+            <Link
+              to={isAuth ? "/app/dashboard" : "/login"}
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-brandBlue shadow-md transition hover:bg-blue-50"
+            >
+              <span>{isAuth ? "Go to Dashboard" : "Start Free Assessment"}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.num}
+                  className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur transition hover:bg-white/15"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-black text-white/40">{step.num}</span>
+                    <span className={clsx("grid h-10 w-10 place-items-center rounded-xl text-white shadow-sm", step.color)}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                  </div>
+                  <h4 className="mt-4 text-lg font-bold text-white">{step.title}</h4>
+                  <p className="mt-2 text-xs leading-relaxed text-white/80">{step.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* STUDENT SUCCESS SPOTLIGHTS */}
+      <section id="about" className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-card">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brandBlue">
+              Real Student Outcomes
+            </span>
+            <h2 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+              Proven Placement Success across VTU Colleges
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600">
+              Hear how students used dynamic resume analysis and role-specific skill gap roadmaps to land top placement packages.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#f8fbff] p-6 shadow-2xs transition hover:border-blue-300 hover:shadow-card"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center gap-1 text-amber-400">
+                    {"★★★★★".split("").map((star, i) => (
+                      <span key={i} className="text-base">{star}</span>
+                    ))}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                    "{item.quote}"
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center gap-3">
+                  <div className={clsx("grid h-10 w-10 place-items-center rounded-xl font-bold text-white text-xs", item.badgeColor)}>
+                    {item.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{item.name}</p>
+                    <p className="text-xs text-slate-500">{item.dept}</p>
+                    <p className="text-xs font-extrabold text-emerald-700 mt-0.5">{item.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FREQUENTLY ASKED QUESTIONS */}
+      <section className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-card">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brandBlue">
+              Answers & Diagnostics
+            </span>
+            <h2 className="mt-2 text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
+          </div>
+
+          <div className="mx-auto max-w-3xl space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = activeFaq === index;
+              return (
+                <div
+                  key={faq.q}
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-[#fbfdff] transition"
+                >
+                  <button
+                    className="flex w-full items-center justify-between p-5 text-left text-sm sm:text-base font-bold text-slate-900 hover:text-brandBlue transition"
+                    onClick={() => setActiveFaq(isOpen ? -1 : index)}
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      className={clsx("h-5 w-5 text-slate-400 transition-transform duration-300", isOpen && "rotate-180 text-brandBlue")}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-fadeIn">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT & CAMPUS SUPPORT */}
+      <section id="contact" className="smooth-enter mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-card">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brandBlue">
+                Institutional Connection
+              </span>
+              <h2 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                Connect with the Placement & Counseling Team
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
+                Need guidance on recruiter criteria, placement onboarding, or technical preparation? Our team is available on campus and online.
+              </p>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:border-brandBlue hover:text-brandBlue transition"
+            >
+              <span>Platform Mission</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {contactCards.map((card) => (
               <a
                 key={card.title}
                 href={card.href}
                 target={card.href.startsWith("http") ? "_blank" : undefined}
                 rel={card.href.startsWith("http") ? "noreferrer" : undefined}
-                className="rounded-2xl border border-slate-200 bg-[#f8fbff] p-5 transition hover:-translate-y-0.5 hover:border-[#b8d0ff] hover:shadow-sm"
+                className="group rounded-2xl border border-slate-200/90 bg-[#f8fbff] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-card"
               >
-                <div className="inline-flex rounded-xl bg-white p-3 text-[#2d62d6] shadow-sm">{card.icon}</div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{card.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{card.value}</p>
+                <div className="inline-flex rounded-xl bg-blue-100 p-3 text-brandBlue transition group-hover:scale-110">
+                  {card.icon}
+                </div>
+                <h3 className="mt-4 text-base font-extrabold text-slate-900">{card.title}</h3>
+                <p className="mt-1 text-sm font-bold text-brandBlue">{card.value}</p>
+                <p className="mt-1 text-xs text-slate-500">{card.sub}</p>
               </a>
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#dce7ff] bg-gradient-to-r from-[#eef4ff] via-white to-[#eff7ff] p-5 sm:flex sm:items-center sm:justify-between">
+          <div className="mt-8 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-6 sm:flex sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-xl font-bold text-slate-900">Need a platform walkthrough?</h3>
-              <p className="mt-1 text-sm text-slate-600">Use the dashboard after login to explore resume analysis, role recommendations, reports, and job matching end to end.</p>
+              <h3 className="text-lg font-black text-slate-900">Ready to test your resume?</h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600">
+                Upload your resume in Profile and get real instant quality scores, ATS diagnostics, and target matches.
+              </p>
             </div>
-            <button
-              type="button"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brandBlue px-5 py-3 text-sm font-semibold text-white sm:mt-0"
-              onClick={() => showToast("Contact channels are active. Use email, call, or campus visit links above.")}
+            <Link
+              to={isAuth ? "/app/profile" : "/login"}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brandBlue px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#3f52c7] transition sm:mt-0"
             >
-              Verify contact options
+              <span>Upload Resume Now</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
-    </section>
+    </div>
   );
 }

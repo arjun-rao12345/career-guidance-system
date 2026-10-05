@@ -21,24 +21,89 @@ const AUTH_KEY = "cgs-auth";
 const USERS_KEY = "cgs-users";
 const SESSION_USER_KEY = "cgs-session-user";
 
+const SAMPLE_ANALYSIS = {
+  filename: "sahyadri_cse_student_resume.pdf",
+  textLength: 1650,
+  score: 82,
+  qualityBreakdown: {
+    skills: 85,
+    projects: 80,
+    education: 90,
+    experience: 75,
+    achievements: 70,
+    ats: 80
+  },
+  qualityReasons: [
+    "Strong technical skill breadth (8 skills across Frontend, Backend, Databases, and Languages).",
+    "Effective quantifiable metrics in project bullet points (2 metric highlights).",
+    "Solid portfolio representation with 2 distinct capstone projects."
+  ],
+  contact: {
+    name: "Demo Student",
+    email: "demo.student@sahyadri.edu.in",
+    phone: "+91 98765 43210",
+    linkedin: "https://linkedin.com/in/demo-student",
+    github: "https://github.com/demo-student"
+  },
+  education: {
+    degree: "Bachelor of Engineering (B.E. / B.Tech)",
+    branch: "Computer Science & Engineering",
+    university: "Sahyadri College of Engineering & Management",
+    cgpa: "8.8",
+    graduationYear: "2027"
+  },
+  strengths: ["React", "JavaScript", "Node.js", "SQL", "Tailwind CSS", "Python"],
+  missing: ["System Design", "Docker & Kubernetes", "CI/CD & Cloud"],
+  extractedSkills: ["React", "JavaScript", "Node.js", "SQL", "Tailwind CSS", "Python", "Git", "REST API"],
+  skillsByCategory: {
+    Frontend: ["React", "JavaScript", "Tailwind CSS"],
+    Backend: ["Node.js", "REST API"],
+    Languages: ["Python", "JavaScript"],
+    Databases: ["SQL"],
+    Tools: ["Git"]
+  },
+  projects: [
+    {
+      title: "Interactive Placement Analytics Dashboard",
+      description: "Architected a responsive React application with Tailwind CSS and Node.js REST API; implemented JWT authentication and reduced query latency by 35% across 1,000 student records."
+    },
+    {
+      title: "Real-Time Collaborative Code Canvas",
+      description: "Built full-stack WebSockets application with React and Node.js for synchronous syntax-highlighted code editing."
+    }
+  ],
+  experience: {
+    hasExperience: true,
+    isInternship: true,
+    estimatedMonths: 6,
+    level: "Student / Fresher"
+  },
+  certifications: [
+    "Meta Front-End Developer Professional Certificate",
+    "Postman API Fundamentals Student Expert"
+  ],
+  topRole: "Frontend Developer",
+  summary: "Detected 8 core technical skills from Computer Science & Engineering profile. Best role alignment: Frontend Developer (88% match)."
+};
+
 const DEFAULT_PROFILE = {
   phone: "+91 98765 43210",
   location: "Mangalore, Karnataka",
   university: "Sahyadri College of Engineering & Management",
-  degree: "B.E. Computer Science",
+  degree: "B.E. Computer Science & Engineering",
   graduationYear: "2027",
   targetRole: "Frontend Developer",
-  experienceLevel: "Student",
-  bio: "Motivated computer science student focused on building production-ready web applications and improving placement readiness.",
-  skills: ["React", "JavaScript", "Node.js", "SQL"],
-  linkedin: "https://linkedin.com/in/demo-user",
-  github: "https://github.com/demo-user",
-  savedJobs: [],
+  experienceLevel: "Student / Fresher",
+  bio: "Motivated 5th semester CSE student at Sahyadri focused on building scalable web applications and placement preparation.",
+  skills: ["React", "JavaScript", "Node.js", "SQL", "Tailwind CSS", "Python"],
+  linkedin: "https://linkedin.com/in/demo-student",
+  github: "https://github.com/demo-student",
+  savedJobs: [1, 2],
   appliedJobs: [],
   generatedReports: [],
-  resumeAnalysis: null,
-  uploadedResumeName: "",
-  uploadedResumeAt: ""
+  resumeAnalysis: SAMPLE_ANALYSIS,
+  uploadedResumeName: "sahyadri_cse_student_resume.pdf",
+  uploadedResumeAt: "2026-01-18T10:30:00Z"
 };
 
 function normalizeUser(user) {
@@ -60,6 +125,9 @@ function createUserRecord({ id, name, email, password, createdAt }) {
     createdAt,
     profile: {
       ...DEFAULT_PROFILE,
+      resumeAnalysis: null,
+      uploadedResumeName: "",
+      uploadedResumeAt: "",
       linkedin: `https://linkedin.com/in/${name.trim().toLowerCase().replace(/\s+/g, "-")}`,
       github: `https://github.com/${name.trim().toLowerCase().replace(/\s+/g, "-")}`
     }
@@ -79,13 +147,19 @@ function getStoredUsers() {
     }
   }
 
-  const demoUsers = [createUserRecord({
-    id: "demo-user",
-    name: "Demo User",
-    email: "demo@example.com",
-    password: "password123",
-    createdAt: "2026-01-01"
-  })];
+  const demoUsers = [
+    normalizeUser({
+      id: "demo-user",
+      name: "Demo Student",
+      email: "demo@example.com",
+      password: "password123",
+      createdAt: "2026-01-01",
+      profile: {
+        ...DEFAULT_PROFILE,
+        resumeAnalysis: SAMPLE_ANALYSIS
+      }
+    })
+  ];
   localStorage.setItem(USERS_KEY, JSON.stringify(demoUsers));
   return demoUsers;
 }
@@ -338,19 +412,24 @@ export function AppProvider({ children }) {
       return false;
     }
 
-    let analysis;
+    let analysis = null;
 
     try {
-      analysis = await analyzeResumeFile(file);
-    } catch (error) {
-      showToast(error.message || "Resume analysis failed");
-      return false;
+      const serverRes = await uploadResume(file);
+      if (serverRes?.analysis) {
+        analysis = serverRes.analysis;
+      }
+    } catch {
+      // Continue to client-side parser if backend upload is offline
     }
 
-    try {
-      await uploadResume(file);
-    } catch {
-      // Continue with local analysis even if API upload fails.
+    if (!analysis) {
+      try {
+        analysis = await analyzeResumeFile(file);
+      } catch (error) {
+        showToast(error.message || "Resume analysis failed");
+        return false;
+      }
     }
 
     const updatedUser = normalizeUser({
@@ -366,6 +445,28 @@ export function AppProvider({ children }) {
     persistUser(updatedUser);
     addActivity("Resume uploaded and analyzed");
     showToast("Resume analyzed successfully");
+    return true;
+  };
+
+  const onLoadSampleResume = () => {
+    if (!currentUser) {
+      showToast("Sign in to load sample profile");
+      return false;
+    }
+
+    const updatedUser = normalizeUser({
+      ...currentUser,
+      profile: {
+        ...currentUser.profile,
+        resumeAnalysis: SAMPLE_ANALYSIS,
+        uploadedResumeName: "sahyadri_cse_student_resume.pdf",
+        uploadedResumeAt: new Date().toISOString()
+      }
+    });
+
+    persistUser(updatedUser);
+    addActivity("Sample resume loaded & analyzed");
+    showToast("Sample CSE Resume loaded successfully!");
     return true;
   };
 
@@ -495,6 +596,7 @@ export function AppProvider({ children }) {
       toast,
       showToast,
       onResumeUpload,
+      onLoadSampleResume,
       onApplyJob,
       onSaveJob,
       onGenerateReport
