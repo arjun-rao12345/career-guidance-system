@@ -1,0 +1,687 @@
+{
+  "evaluation_date": "2026-11-06",
+  "test_sample_count": 300,
+  "train_sample_count": 1200,
+  "feature_count": 64,
+  "target_classes": [
+    "Data Science & Analytics",
+    "AI & Machine Learning",
+    "Frontend & Web Engineering",
+    "Backend & Distributed Systems",
+    "Cloud & DevOps Engineering",
+    "Cybersecurity & Infrastructure"
+  ],
+  "best_model_key": "logistic_regression",
+  "best_model_name": "Logistic Regression",
+  "models": {
+    "logistic_regression": {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "description": "Multinomial linear model with L2 regularization and balanced class weighting.",
+      "accuracy": 0.9967,
+      "accuracy_percent": 99.67,
+      "precision_macro": 0.9967,
+      "precision_weighted": 0.9967,
+      "recall_macro": 0.9967,
+      "recall_weighted": 0.9967,
+      "f1_macro": 0.9967,
+      "f1_weighted": 0.9967,
+      "training_time_seconds": 1.318,
+      "test_inference_time_ms": 1.33,
+      "latency_per_sample_ms": 0.004,
+      "cv_f1_score": 0.9967,
+      "best_parameters": {
+        "C": 1.0
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          49
+        ]
+      ],
+      "classification_report": {
+        "Data Science & Analytics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "AI & Machine Learning": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Frontend & Web Engineering": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Backend & Distributed Systems": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Cloud & DevOps Engineering": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "Cybersecurity & Infrastructure": {
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1-score": 0.98989898989899,
+          "support": 50.0
+        },
+        "accuracy": 0.9966666666666667,
+        "macro avg": {
+          "precision": 0.9967320261437909,
+          "recall": 0.9966666666666667,
+          "f1-score": 0.9966663332999967,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.9967320261437908,
+          "recall": 0.9966666666666667,
+          "f1-score": 0.9966663332999967,
+          "support": 300.0
+        }
+      },
+      "artifact_path": "logistic_regression.joblib"
+    },
+    "decision_tree": {
+      "key": "decision_tree",
+      "name": "Decision Tree Classifier",
+      "description": "Single decision tree with depth control for interpretable decision rules.",
+      "accuracy": 0.88,
+      "accuracy_percent": 88.0,
+      "precision_macro": 0.8893,
+      "precision_weighted": 0.8893,
+      "recall_macro": 0.88,
+      "recall_weighted": 0.88,
+      "f1_macro": 0.8806,
+      "f1_weighted": 0.8806,
+      "training_time_seconds": 0.173,
+      "test_inference_time_ms": 0.18,
+      "latency_per_sample_ms": 0.001,
+      "cv_f1_score": 0.8735,
+      "best_parameters": {
+        "criterion": "entropy",
+        "max_depth": 12,
+        "min_samples_split": 2
+      },
+      "confusion_matrix": [
+        [
+          37,
+          1,
+          1,
+          8,
+          3,
+          0
+        ],
+        [
+          3,
+          46,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          46,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          45,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          47,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          3,
+          43
+        ]
+      ],
+      "classification_report": {
+        "Data Science & Analytics": {
+          "precision": 0.925,
+          "recall": 0.74,
+          "f1-score": 0.8222222222222222,
+          "support": 50.0
+        },
+        "AI & Machine Learning": {
+          "precision": 0.9583333333333334,
+          "recall": 0.92,
+          "f1-score": 0.9387755102040817,
+          "support": 50.0
+        },
+        "Frontend & Web Engineering": {
+          "precision": 0.92,
+          "recall": 0.92,
+          "f1-score": 0.92,
+          "support": 50.0
+        },
+        "Backend & Distributed Systems": {
+          "precision": 0.7377049180327869,
+          "recall": 0.9,
+          "f1-score": 0.8108108108108109,
+          "support": 50.0
+        },
+        "Cloud & DevOps Engineering": {
+          "precision": 0.8392857142857143,
+          "recall": 0.94,
+          "f1-score": 0.8867924528301887,
+          "support": 50.0
+        },
+        "Cybersecurity & Infrastructure": {
+          "precision": 0.9555555555555556,
+          "recall": 0.86,
+          "f1-score": 0.9052631578947369,
+          "support": 50.0
+        },
+        "accuracy": 0.88,
+        "macro avg": {
+          "precision": 0.889313253534565,
+          "recall": 0.88,
+          "f1-score": 0.8806440256603402,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.889313253534565,
+          "recall": 0.88,
+          "f1-score": 0.8806440256603401,
+          "support": 300.0
+        }
+      },
+      "artifact_path": "decision_tree.joblib"
+    },
+    "random_forest": {
+      "key": "random_forest",
+      "name": "Random Forest Classifier",
+      "description": "Ensemble of decorrelated decision trees with bootstrap aggregation and feature subsampling.",
+      "accuracy": 0.9867,
+      "accuracy_percent": 98.67,
+      "precision_macro": 0.9867,
+      "precision_weighted": 0.9867,
+      "recall_macro": 0.9867,
+      "recall_weighted": 0.9867,
+      "f1_macro": 0.9866,
+      "f1_weighted": 0.9866,
+      "training_time_seconds": 2.17,
+      "test_inference_time_ms": 48.39,
+      "latency_per_sample_ms": 0.161,
+      "cv_f1_score": 0.9925,
+      "best_parameters": {
+        "max_depth": 16,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "confusion_matrix": [
+        [
+          49,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          49,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          48
+        ]
+      ],
+      "classification_report": {
+        "Data Science & Analytics": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1-score": 0.98,
+          "support": 50.0
+        },
+        "AI & Machine Learning": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1-score": 0.98,
+          "support": 50.0
+        },
+        "Frontend & Web Engineering": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Backend & Distributed Systems": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Cloud & DevOps Engineering": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "Cybersecurity & Infrastructure": {
+          "precision": 0.9795918367346939,
+          "recall": 0.96,
+          "f1-score": 0.9696969696969697,
+          "support": 50.0
+        },
+        "accuracy": 0.9866666666666667,
+        "macro avg": {
+          "precision": 0.9866639989329066,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9866326632663266,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.9866639989329065,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9866326632663267,
+          "support": 300.0
+        }
+      },
+      "artifact_path": "random_forest.joblib"
+    },
+    "svm": {
+      "key": "svm",
+      "name": "Support Vector Machine (SVM)",
+      "description": "Kernel-based max-margin classifier with RBF kernel and Platt probability calibration.",
+      "accuracy": 0.9933,
+      "accuracy_percent": 99.33,
+      "precision_macro": 0.9935,
+      "precision_weighted": 0.9935,
+      "recall_macro": 0.9933,
+      "recall_weighted": 0.9933,
+      "f1_macro": 0.9933,
+      "f1_weighted": 0.9933,
+      "training_time_seconds": 0.702,
+      "test_inference_time_ms": 16.42,
+      "latency_per_sample_ms": 0.055,
+      "cv_f1_score": 0.9958,
+      "best_parameters": {
+        "C": 1.0,
+        "gamma": "auto"
+      },
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          49,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          49
+        ]
+      ],
+      "classification_report": {
+        "Data Science & Analytics": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "AI & Machine Learning": {
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1-score": 0.98989898989899,
+          "support": 50.0
+        },
+        "Frontend & Web Engineering": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Backend & Distributed Systems": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Cloud & DevOps Engineering": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "Cybersecurity & Infrastructure": {
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1-score": 0.98989898989899,
+          "support": 50.0
+        },
+        "accuracy": 0.9933333333333333,
+        "macro avg": {
+          "precision": 0.9934640522875817,
+          "recall": 0.9933333333333335,
+          "f1-score": 0.9933326665999932,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.9934640522875816,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9933326665999933,
+          "support": 300.0
+        }
+      },
+      "artifact_path": "svm.joblib"
+    },
+    "xgboost": {
+      "key": "xgboost",
+      "name": "XGBoost Classifier",
+      "description": "Extreme Gradient Boosted Trees optimizing multi-class logarithmic loss with shrinkage.",
+      "accuracy": 0.9867,
+      "accuracy_percent": 98.67,
+      "precision_macro": 0.9867,
+      "precision_weighted": 0.9867,
+      "recall_macro": 0.9867,
+      "recall_weighted": 0.9867,
+      "f1_macro": 0.9866,
+      "f1_weighted": 0.9866,
+      "training_time_seconds": 1.505,
+      "test_inference_time_ms": 1.47,
+      "latency_per_sample_ms": 0.005,
+      "cv_f1_score": 0.9883,
+      "best_parameters": {
+        "learning_rate": 0.2,
+        "max_depth": 3,
+        "n_estimators": 100
+      },
+      "confusion_matrix": [
+        [
+          49,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          49,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          48
+        ]
+      ],
+      "classification_report": {
+        "Data Science & Analytics": {
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1-score": 0.98989898989899,
+          "support": 50.0
+        },
+        "AI & Machine Learning": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1-score": 0.98,
+          "support": 50.0
+        },
+        "Frontend & Web Engineering": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50.0
+        },
+        "Backend & Distributed Systems": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "Cloud & DevOps Engineering": {
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1-score": 0.9900990099009901,
+          "support": 50.0
+        },
+        "Cybersecurity & Infrastructure": {
+          "precision": 0.9795918367346939,
+          "recall": 0.96,
+          "f1-score": 0.9696969696969697,
+          "support": 50.0
+        },
+        "accuracy": 0.9866666666666667,
+        "macro avg": {
+          "precision": 0.9867293584100306,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9866323298996567,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.9867293584100306,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9866323298996567,
+          "support": 300.0
+        }
+      },
+      "artifact_path": "xgboost.joblib"
+    }
+  },
+  "comparison_ranking": [
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "accuracy": 99.67,
+      "f1_weighted": 0.9967,
+      "f1_macro": 0.9967,
+      "precision_weighted": 0.9967,
+      "recall_weighted": 0.9967,
+      "latency_ms": 0.004
+    },
+    {
+      "key": "svm",
+      "name": "Support Vector Machine (SVM)",
+      "accuracy": 99.33,
+      "f1_weighted": 0.9933,
+      "f1_macro": 0.9933,
+      "precision_weighted": 0.9935,
+      "recall_weighted": 0.9933,
+      "latency_ms": 0.055
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest Classifier",
+      "accuracy": 98.67,
+      "f1_weighted": 0.9866,
+      "f1_macro": 0.9866,
+      "precision_weighted": 0.9867,
+      "recall_weighted": 0.9867,
+      "latency_ms": 0.161
+    },
+    {
+      "key": "xgboost",
+      "name": "XGBoost Classifier",
+      "accuracy": 98.67,
+      "f1_weighted": 0.9866,
+      "f1_macro": 0.9866,
+      "precision_weighted": 0.9867,
+      "recall_weighted": 0.9867,
+      "latency_ms": 0.005
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree Classifier",
+      "accuracy": 88.0,
+      "f1_weighted": 0.8806,
+      "f1_macro": 0.8806,
+      "precision_weighted": 0.8893,
+      "recall_weighted": 0.88,
+      "latency_ms": 0.001
+    }
+  ]
+}

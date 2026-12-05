@@ -1,0 +1,68 @@
+{
+  "model_key": "random_forest",
+  "sample_size": 100,
+  "total_features": 64,
+  "top_features": [
+    {
+      "feature": "skill_NumPy",
+      "display_name": "Numpy",
+      "mean_abs_shap": 0.0273,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Penetration Testing",
+      "display_name": "Penetration Testing",
+      "mean_abs_shap": 0.0249,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Bash",
+      "display_name": "Bash",
+      "mean_abs_shap": 0.0235,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Scikit-Learn",
+      "display_name": "Scikit-Learn",
+      "mean_abs_shap": 0.0197,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Cyber Security",
+      "display_name": "Cyber Security",
+      "mean_abs_shap": 0.0192,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_SQL",
+      "display_name": "Sql",
+      "mean_abs_shap": 0.0188,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Java",
+      "display_name": "Java",
+      "mean_abs_shap": 0.0183,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Operating Systems",
+      "display_name": "Operating Systems",
+      "mean_abs_shap": 0.0163,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_PyTorch",
+      "display_name": "Pytorch",
+      "mean_abs_shap": 0.0156,
+      "is_skill": true
+    },
+    {
+      "feature": "skill_Power BI",
+      "display_name": "Power Bi",
+      "mean_abs_shap": 0.0154,
+      "is_skill": true
+    }
+  ],
+  "calculated_date": "2026-11-06"
+}

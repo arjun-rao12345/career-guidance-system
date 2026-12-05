@@ -1,0 +1,43 @@
+{
+  "dataset_name": "Explainable Career Guidance & Occupational Skills Benchmark Dataset",
+  "standards": [
+    "O*NET 28.0",
+    "ESCO v1.1.1 (European Skills, Competences, Qualifications and Occupations)"
+  ],
+  "license": "CC-BY-4.0 (Educational and Research Use)",
+  "total_samples": 1500,
+  "domains": [
+    "Data Science & Analytics",
+    "AI & Machine Learning",
+    "Frontend & Web Engineering",
+    "Backend & Distributed Systems",
+    "Cloud & DevOps Engineering",
+    "Cybersecurity & Infrastructure"
+  ],
+  "class_distribution": {
+    "Cloud & DevOps Engineering": 250,
+    "Cybersecurity & Infrastructure": 250,
+    "AI & Machine Learning": 250,
+    "Backend & Distributed Systems": 250,
+    "Frontend & Web Engineering": 250,
+    "Data Science & Analytics": 250
+  },
+  "total_skills_tracked": 55,
+  "numerical_features": [
+    "cgpa",
+    "experience_months",
+    "project_count",
+    "certifications_count",
+    "communication_score",
+    "problem_solving_score",
+    "teamwork_score",
+    "ats_quality_score",
+    "skills_count"
+  ],
+  "source_urls": [
+    "https://www.onetonline.org/",
+    "https://esco.ec.europa.eu/en/classification",
+    "https://github.com/scikit-learn/scikit-learn"
+  ],
+  "created_at": "2026-11-06"
+}

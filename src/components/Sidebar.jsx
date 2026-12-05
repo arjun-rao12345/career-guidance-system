@@ -1,11 +1,12 @@
-import { Home, User, Sparkles, Briefcase, FileText, LogOut, Bot } from "lucide-react";
+import { Home, User, Sparkles, Briefcase, FileText, LogOut, Bot, Cpu } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import { useAppContext } from "../services/AppContext";
 
 const items = [
   ["Dashboard", "/app/dashboard", Home],
-  ["AI Assistant", "/app/chat", Bot, true],
+  ["AI Intelligence Hub", "/app/ai-hub", Cpu, true],
+  ["AI Assistant", "/app/chat", Bot],
   ["Profile", "/app/profile", User],
   ["Recommendations", "/app/recommendations", Sparkles],
   ["Jobs", "/app/jobs", Briefcase],

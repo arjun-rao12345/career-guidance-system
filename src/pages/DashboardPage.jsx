@@ -5,7 +5,7 @@ import { StatCard } from "../components/StatCard";
 import { UploadResumeModal } from "../components/UploadResumeModal";
 import { useAppContext } from "../services/AppContext";
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight, BadgeCheck, Bot, BriefcaseBusiness, CheckCircle2, FileSearch, Gauge, Sparkles, Target } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Bot, BriefcaseBusiness, CheckCircle2, FileSearch, Gauge, Sparkles, Target, Cpu } from "lucide-react";
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -15,6 +15,7 @@ export function DashboardPage() {
   const readinessScore = resumeOverview.marketReadiness;
 
   const quickActions = [
+    ["AI Intelligence Hub", "Explainable AI, SHAP explanations & 5 ML algorithms", () => navigate("/app/ai-hub"), Cpu, "from-indigo-50 to-blue-50"],
     ["AI Career Assistant", "Ask questions, get roadmaps, and plan your placement", () => navigate("/app/chat"), Bot, "from-blue-50 to-indigo-50"],
     ["View Recommendations", "Open role-fit recommendations from your resume", () => navigate("/app/recommendations"), Sparkles, "from-violet-50 to-white"],
     ["Browse Jobs", "See matching openings and apply externally", () => navigate("/app/jobs"), BriefcaseBusiness, "from-emerald-50 to-white"],

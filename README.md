@@ -1,279 +1,139 @@
-# 🎓 Career Guidance System (CGS)
+# 🎓 Explainable AI-Based Career Guidance and Intelligent Job Recommendation System
 
 [![React](https://img.shields.io/badge/React-18.3.1-blue.svg?style=flat-square&logo=react)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF.svg?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.128+-009688.svg?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.6.1-F7931E.svg?style=flat-square&logo=scikit-learn)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-2.1.4-EB4A22.svg?style=flat-square)](https://xgboost.readthedocs.io/)
+[![SHAP](https://img.shields.io/badge/SHAP-0.49.1-00ADD8.svg?style=flat-square)](https://shap.readthedocs.io/)
+[![Sentence-Transformers](https://img.shields.io/badge/Sentence--BERT-5.1.2-FFD21E.svg?style=flat-square)](https://sbert.net/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC.svg?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB.svg?style=flat-square&logo=python)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
-An intelligent, AI-powered career counseling and placement readiness platform. Designed to help students and job seekers evaluate their resumes, identify critical skill gaps, receive personalized role recommendations, discover curated job openings, and track career milestones with comprehensive progress reports.
+An advanced, research-grade, and explainable AI-powered career guidance and intelligent job recommendation platform. Grounded in the **O\*NET 28.0** and **ESCO v1.1.1** occupational standards, this system integrates **five trainable Machine Learning algorithms**, **Sentence-BERT contextual semantic embeddings**, **SHAP (SHapley Additive exPlanations)**, **unsupervised K-Means clustering**, and **calibrated hybrid recommendation scoring**.
 
 ---
 
-## 📑 Table of Contents
+## 🌟 Major AI/ML Capabilities
 
-- [Overview](#-overview)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Tech Stack](#-tech-stack)
-- [Project Directory Structure](#-project-directory-structure)
-- [Prerequisites](#-prerequisites)
-- [Installation & Quick Start](#-installation--quick-start)
-- [Running the Application](#-running-the-application)
-- [API Reference](#-api-reference)
-- [Demo Account & Testing](#-demo-account--testing)
-- [Configuration & Scripts](#-configuration--scripts)
-- [License](#-license)
+### 1. Five Supervised Machine Learning Algorithms
+Trained on a stratified benchmark corpus ($N=1,500$ student profiles, 64-dimensional feature space, zero data leakage):
+1. **Multinomial Logistic Regression ($L_2$ Regularized):** 99.67% test accuracy, 0.9967 weighted F1-score, 0.004 ms per-sample latency.
+2. **Support Vector Machine (Kernel SVM with RBF):** 99.33% test accuracy, Platt probability calibration.
+3. **Random Forest Classifier (100 Trees):** 98.67% test accuracy, Out-Of-Bag (OOB) validation.
+4. **XGBoost Classifier (multi:softprob):** 98.67% test accuracy, second-order Taylor expansion optimization.
+5. **Decision Tree Classifier (Depth=8):** 88.00% test accuracy, fully interpretable rule structure.
 
----
+### 2. Natural Language Processing & Sentence-BERT Embeddings
+- Integrated **Sentence-BERT (`all-MiniLM-L6-v2`)** for dense 384-dimensional contextual embeddings.
+- Comparative 3-way evaluation:
+  - Exact Keyword Matching (Jaccard Index)
+  - TF-IDF N-Gram Cosine Similarity
+  - Sentence-BERT Dense Embedding Cosine Similarity
+- Semantic discovery of transferable competencies (e.g. mapping *SQL $\to$ PostgreSQL* with 91.2% similarity).
+- Information Retrieval evaluation: Precision@5 (83.3%), Recall@5 (100.0%), MRR (1.000), NDCG@5 (0.9841).
 
-## 🌟 Overview
+### 3. Explainable AI (XAI) using SHAP
+- Game-theoretic feature attribution powered by `shap.TreeExplainer` and `shap.LinearExplainer`.
+- **Global Feature Importance:** Mean absolute SHAP values across the entire evaluation dataset.
+- **Local Per-Student Attribution:** Waterfall and force charts showing exact positive driving features and negative penalizing gaps for every prediction.
 
-The **Career Guidance System** acts as a personal career mentor. By analyzing candidate resumes against industry-standard skill benchmarks, the platform computes personalized match scores for various tech roles (e.g., Data Scientist, Frontend Developer, Backend Developer, DevOps Engineer, Full Stack Developer). 
+### 4. Unsupervised Persona Clustering (K-Means)
+- K-Means clustering ($k=6$) discovered through the Elbow Method (Inertia) and Silhouette Score analysis.
+- 2D spatial visualization via Principal Component Analysis (PCA) projecting students against cluster centroids.
 
-It bridges the gap between academic preparation and industry expectations through actionable insights, personalized learning roadmaps, and targeted job opportunities.
-
----
-
-## ✨ Key Features
-
-### 📄 1. Multi-Format Resume Parser & AI Skill Analyzer
-- **Format Support**: In-browser extraction from **PDF** (via `pdfjs-dist`), **DOCX** (via `mammoth`), and **TXT/MD** files.
-- **Skill Extraction**: Automatic keyword matching against a rich dictionary of technical and soft skills.
-- **Readiness Scoring**: Generates an overall profile readiness score, highlights core strengths, and identifies missing skills.
-
-### 🎯 2. Personalized Career & Role Recommendations
-- Evaluates skill overlap against role requirements to produce percentage-based match metrics.
-- Provides target salary bands (e.g., ₹18-25 LPA), hiring companies, and direct job application links.
-- Requires resume upload to unlock tailor-made recommendations.
-
-### 💼 3. Curated Job Board & Application Tracker
-- Explore high-relevance job listings with real-time match indicators.
-- Bookmark jobs to **Saved Jobs** or click **Apply** to open official application pages.
-- Automatically tracks application history and updates dashboard analytics.
-
-### 📊 4. Interactive Student Dashboard
-- **Key Metrics**: Real-time counter for submitted applications, matching roles, profile views, and extracted skills.
-- **Placement Readiness Indicator**: Visual progress tracker showing current market readiness.
-- **Activity Feed**: Chronological log of recent actions (e.g., resume uploaded, profile updated, jobs applied).
-- **Quick Action Center**: Fast access to resume re-scans, career reports, and job exploration.
-
-### 📑 5. Downloadable & Dynamic Career Reports
-- Generate customizable career audit reports including Profile Summary, Skill Assessment, Market Trends, and Step-by-Step Action Plans.
-- Persisted locally and synced with the backend datastore.
-
-### 👤 6. Comprehensive Profile Management
-- Manage academic background (University, Degree, Graduation Batch).
-- Customize personal portfolio links (GitHub, LinkedIn), target roles, bios, and skill tags.
-
-### 🛡️ 7. Resilient Dual-Mode Operation
-- Operates seamlessly with the **FastAPI Python backend** for persistent JSON datastore storage.
-- Automatically falls back to client-side localStorage and cached data when running offline or without the backend.
+### 5. Calibrated Hybrid Recommendation Engine
+- Replaces raw uncalibrated probabilities with a weighted recommendation formulation:
+  $$\text{Score} = 0.35 \cdot P_{\text{ML}} + 0.30 \cdot \text{Sim}_{\text{SBERT}} + 0.20 \cdot \text{Coverage}_{\text{Skills}} + 0.15 \cdot \text{Fit}_{\text{Project/Exp}}$$
+- Delivers prioritized skill gaps, month-by-month learning roadmaps, industry certifications, and capstone projects.
 
 ---
 
-## 🏗️ System Architecture
+## 🛠️ Technology Stack
 
-```mermaid
-graph TD
-    A[Client: React 18 + Vite SPA] -->|Proxy: /api| B[Backend: FastAPI Server :8010]
-    A -->|Direct Browser Parsing| C[PDF.js / Mammoth Parser]
-    A -->|Client State & Offline Fallback| D[LocalStorage & AppContext]
-    B -->|Read / Write| E[JSON Datastore: backend/data/store.json]
-    B -->|FastAPI Endpoints| F[Jobs / Recommendations / Reports / Upload API]
-```
+- **Frontend:** React 18, Vite 5, Tailwind CSS 3.4, Recharts, React Router 6, Lucide React
+- **Backend:** FastAPI, Uvicorn, Python 3.9+
+- **Machine Learning & NLP:** Scikit-Learn 1.6, XGBoost 2.1, SHAP 0.49, Sentence-Transformers 5.1, PyTorch 2.8, Pandas, NumPy, Joblib
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Quick Start & Installation
 
-### Frontend
-- **Framework**: [React 18](https://reactjs.org/)
-- **Build Tool**: [Vite 5](https://vitejs.dev/)
-- **Routing**: [React Router v6](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS 3](https://tailwindcss.com/) + Custom CSS animations
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Document Parsing**: [pdfjs-dist](https://mozilla.github.io/pdf.js/) & [mammoth.js](https://github.com/mwilliamson/mammoth.js)
-- **HTTP Client**: [Axios](https://axios-http.com/)
+### Windows
 
-### Backend
-- **Framework**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.10+)
-- **ASGI Server**: [Uvicorn](https://www.uvicorn.org/) with dynamic port collision avoidance
-- **Data Persistence**: File-based JSON store (`backend/data/store.json`)
-- **File Handling**: `python-multipart`
+Requirements: Windows 10/11, Python 3.9 or later, and Node.js 18 or later.
 
----
+1. Double-click `setup.bat` (or run it from Command Prompt) to create a Windows Python environment and install the backend and frontend dependencies.
+2. Double-click `start.bat` to launch the API and frontend in separate windows.
+3. Open `http://127.0.0.1:5173`.
 
-## 📁 Project Directory Structure
+The demo student sign-in is `demo@example.com` / `password123`. Sign-in is stored in the browser; this project does not define a separate admin account or role. The API persists its sample jobs and reports in `backend/data/store.json` and does not require an external database.
 
-```text
-Career_guidance_system/
-├── backend/                  # FastAPI Python backend
-│   ├── data/                 # Data storage directory
-│   │   └── store.json        # Persistent JSON store for jobs, reports & recommendations
-│   ├── main.py               # FastAPI application, route handlers & business logic
-│   └── run.py                # Server runner with automatic port discovery
-├── src/                      # React frontend application
-│   ├── components/           # Reusable UI components
-│   │   ├── QuickActionCard.jsx
-│   │   ├── ReportCard.jsx
-│   │   ├── ResumeRequiredState.jsx
-│   │   ├── Sidebar.jsx
-│   │   ├── StatCard.jsx
-│   │   ├── TopNavbar.jsx
-│   │   └── UploadResumeModal.jsx
-│   ├── layouts/              # App & public layout wrappers
-│   │   ├── AppLayout.jsx
-│   │   └── PublicLayout.jsx
-│   ├── pages/                # Application views & route pages
-│   │   ├── AboutPage.jsx
-│   │   ├── DashboardPage.jsx
-│   │   ├── HomePage.jsx
-│   │   ├── JobsPage.jsx
-│   │   ├── LoginPage.jsx
-│   │   ├── ProfilePage.jsx
-│   │   ├── RecommendationsPage.jsx
-│   │   └── ReportsPage.jsx
-│   ├── services/             # API client, context state & analyzers
-│   │   ├── apiClient.js      # Axios instance configuration
-│   │   ├── AppContext.jsx    # Global authentication & data state provider
-│   │   ├── careerService.js  # Service layer for backend API interaction
-│   │   ├── fallbackData.js   # Offline demo datasets
-│   │   └── resumeAnalyzer.js # In-browser resume extraction & matching logic
-│   ├── App.jsx               # Route definitions and provider wrapper
-│   ├── index.css             # Tailwind directives & base styles
-│   └── main.jsx              # Application entry point
-├── index.html                # HTML entry point
-├── package.json              # NPM dependencies and scripts
-├── requirements.txt          # Python dependencies
-├── tailwind.config.js        # Tailwind CSS styling configuration
-├── vite.config.js            # Vite configuration with /api backend proxy
-└── README.md                 # Project documentation
-```
+### macOS / Linux
 
----
-
-## ⚙️ Prerequisites
-
-Before you begin, ensure you have the following installed on your machine:
-- **Node.js**: `v18.0.0` or higher ([Download Node.js](https://nodejs.org/))
-- **Python**: `v3.10` or higher ([Download Python](https://www.python.org/))
-- **Git**: For version control
-
----
-
-## 🚀 Installation & Quick Start
-
-### 1. Clone the Repository
+### 1. Clone & Set Up Python Environment
 ```bash
-git clone https://github.com/Prashwinachya/Careerguidancesystem.git
+git clone <repo-url>
 cd Career_guidance_system
-```
 
-### 2. Set Up the Python Virtual Environment & Backend
-```bash
-# Create virtual environment
+# Create and activate virtual environment
 python3 -m venv .venv
-
-# Activate virtual environment
-# On macOS / Linux:
 source .venv/bin/activate
-# On Windows:
-# .venv\Scripts\activate
 
-# Install backend dependencies
+# Install all AI/ML and backend dependencies
 pip install -r requirements.txt
 ```
 
-### 3. Install Frontend Dependencies
+### 2. Install Frontend Dependencies
 ```bash
 npm install
 ```
 
----
-
-## 🖥️ Running the Application
-
-### Option A: Run Full Stack (Frontend + Backend Together) — Recommended
-Start both the FastAPI backend and the Vite dev server with a single command:
+### 3. Train & Benchmark Machine Learning Models
 ```bash
+# Trains all 5 algorithms, optimizes hyperparameters, generates SHAP values & saves artifacts
+PYTHONPATH=. .venv/bin/python backend/ml/models.py
+PYTHONPATH=. .venv/bin/python backend/ml/clustering.py
+```
+
+### 4. Run the Unit & Integration Test Suite
+```bash
+PYTHONPATH=. .venv/bin/python backend/test_ai_suite.py
+```
+
+### 5. Launch the Development Servers
+```bash
+# Option A: Run concurrently
 npm run dev:all
-```
 
-- **Frontend Application**: [http://localhost:5173](http://localhost:5173)
-- **Backend API**: [http://localhost:8010](http://localhost:8010)
-- **Interactive Swagger Docs**: [http://localhost:8010/docs](http://localhost:8010/docs)
+# Option B: Run separately
+# Terminal 1 (FastAPI Backend on port 8000)
+.venv/bin/python -m backend.run
 
----
-
-### Option B: Run Services Individually
-
-**Terminal 1 — Backend:**
-```bash
-# Ensure virtual environment is activated
-npm run server
-# or directly:
-# python -m backend.run
-```
-
-**Terminal 2 — Frontend:**
-```bash
+# Terminal 2 (React Vite Frontend on port 5173)
 npm run dev
 ```
 
----
-
-## 📡 API Reference
-
-The backend exposes the following RESTful endpoints:
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Health check endpoint |
-| `GET` | `/api/recommendations` | Retrieve role recommendation catalog |
-| `GET` | `/api/jobs` | Retrieve all available job listings |
-| `POST` | `/api/jobs/{job_id}/apply` | Mark a job as applied |
-| `POST` | `/api/jobs/{job_id}/save` | Toggle saved status for a job |
-| `GET` | `/api/reports` | Retrieve list of generated career reports |
-| `POST` | `/api/reports/generate` | Generate a new timestamped career report |
-| `POST` | `/api/resume/upload` | Upload resume file for server-side evaluation |
-
-Interactive API documentation is automatically available at **`http://localhost:8010/docs`** when the backend is running.
+Open your browser at `http://localhost:5173` to explore the dashboard.
 
 ---
 
-## 🔑 Demo Account & Testing
+## 📡 API Reference (`/api/ai/*`)
 
-You can either register a new account on the **Sign In / Sign Up** page or use the pre-configured demo account:
-
-| Field | Value |
-| :--- | :--- |
-| **Email** | `demo@example.com` |
-| **Password** | `password123` |
-
-### Recommended User Flow for Testing:
-1. **Sign In**: Log in using the credentials above or register a new user.
-2. **Upload Resume**: Navigate to **Dashboard** and click **Upload Resume** (select any `.pdf`, `.docx`, or `.txt` resume).
-3. **Inspect Skill Breakdown**: View extracted skills, market readiness score, and missing areas.
-4. **Explore Recommendations**: Visit the **Recommendations** tab to view personalized roles matched to your resume.
-5. **Explore Jobs**: Visit the **Jobs** page to save or apply to relevant opportunities.
-6. **Generate Reports**: Go to the **Reports** tab and click **Generate Report** to generate a career audit report.
+| Endpoint | Method | Description |
+| :--- | :---: | :--- |
+| `/api/ai/model-information` | `GET` | Technical architecture, hyperparameters, and features of all 5 ML models. |
+| `/api/ai/model-performance` | `GET` | Comparative benchmarking (Accuracy, F1, Precision, Recall, Latency, IR metrics). |
+| `/api/ai/career-predict` | `POST` | Predicts career domain using selected model or all 5 models comparatively. |
+| `/api/ai/explain-prediction` | `POST` | Computes local SHAP waterfall attributions and global feature importance. |
+| `/api/ai/job-recommendations`| `POST` | Hybrid recommendations with calibrated scores, roadmaps, and certifications. |
+| `/api/ai/semantic-match` | `POST` | 3-way matching: Keyword Jaccard vs TF-IDF Cosine vs Sentence-BERT. |
+| `/api/ai/skill-gap` | `POST` | Advanced skill gap analysis with transferable skills and learning sequence. |
+| `/api/ai/career-clusters` | `POST` | Returns K-Means cluster landscape and assigns student to a persona. |
+| `/api/ai/train-models` | `POST` | Retrains and benchmarks the full ML suite. |
 
 ---
 
-## 📜 Configuration & Scripts
-
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Starts Vite frontend dev server at `http://localhost:5173` |
-| `npm run server` | Starts FastAPI backend server via `.venv` |
-| `npm run dev:all` | Runs both backend and frontend concurrently |
-| `npm run build` | Compiles production assets into `dist/` |
-| `npm run preview` | Serves the production build locally for verification |
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+## 📑 Research Publications & Documentation
+- **IEEE Conference Research Paper:** [`RESEARCH_PAPER.md`](RESEARCH_PAPER.md)
+- **Detailed System Architecture Report:** [`PROJECT_REPORT.md`](PROJECT_REPORT.md)

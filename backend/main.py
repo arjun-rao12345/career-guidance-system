@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import warnings
+warnings.filterwarnings("ignore")
+
 import json
 from copy import deepcopy
 from datetime import date
@@ -11,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.ai_assistant import get_ai_status, process_chat
+from backend.api.ai_router import router as ai_router
 from backend.resume_engine import (
     JOB_PROFILES,
     analyze_full_resume,
@@ -54,6 +58,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(ai_router)
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_FILE = DATA_DIR / "store.json"

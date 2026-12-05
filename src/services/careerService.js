@@ -49,7 +49,6 @@ export async function sendChatMessage(messages, userContext = {}) {
     });
     return data;
   } catch (err) {
-    // If backend is not running or network fails, use the contextual client engine
     const content = generateClientCareerResponse(messages, userContext);
     return {
       role: "assistant",
@@ -72,4 +71,66 @@ export async function fetchChatStatus() {
       has_api_key: false
     };
   }
+}
+
+// ============================================================================
+// ADVANCED AI / ML SERVICES
+// ============================================================================
+
+export async function fetchModelPerformance() {
+  const { data } = await apiClient.get(ENDPOINTS.aiModelPerformance);
+  return data;
+}
+
+export async function fetchModelInformation() {
+  const { data } = await apiClient.get(ENDPOINTS.aiModelInfo);
+  return data;
+}
+
+export async function predictCareer(profile, model = "random_forest", compareAll = true) {
+  const { data } = await apiClient.post(ENDPOINTS.aiCareerPredict, {
+    profile,
+    model,
+    compare_all_models: compareAll
+  });
+  return data;
+}
+
+export async function fetchPredictionExplanation(profile, model = "random_forest", targetDomainIdx = null) {
+  const { data } = await apiClient.post(ENDPOINTS.aiExplainPrediction, {
+    profile,
+    model,
+    target_domain_idx: targetDomainIdx
+  });
+  return data;
+}
+
+export async function fetchHybridRecommendations(profile, model = "random_forest") {
+  const { data } = await apiClient.post(ENDPOINTS.aiJobRecommendations, profile, {
+    params: { model }
+  });
+  return data;
+}
+
+export async function compareSemanticMatch(matchPayload) {
+  const { data } = await apiClient.post(ENDPOINTS.aiSemanticMatch, matchPayload);
+  return data;
+}
+
+export async function fetchSkillGap(studentSkills, targetRole) {
+  const { data } = await apiClient.post(ENDPOINTS.aiSkillGap, {
+    student_skills: studentSkills,
+    target_role: targetRole
+  });
+  return data;
+}
+
+export async function fetchCareerClusters(profile = null) {
+  const { data } = await apiClient.post(ENDPOINTS.aiCareerClusters, profile || {});
+  return data;
+}
+
+export async function triggerModelRetraining() {
+  const { data } = await apiClient.post(ENDPOINTS.aiTrainModels);
+  return data;
 }
